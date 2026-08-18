@@ -1,0 +1,11 @@
+drops {
+  dest_file: "libimpress_arm64.so"
+  version: "0.01"
+  version_group: "impress"
+  git_project: "platform/external/impress-prebuilts"
+  local_drop {
+    source_file: "libimpress_arm64.so"
+  }
+  git_branch: "main"
+  transform: TRANSFORM_NONE
+}

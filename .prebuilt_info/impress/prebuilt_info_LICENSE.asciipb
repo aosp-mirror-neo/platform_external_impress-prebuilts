@@ -1,0 +1,11 @@
+drops {
+  dest_file: "LICENSE"
+  version: "0.01"
+  version_group: "impress"
+  git_project: "platform/external/impress-prebuilts"
+  local_drop {
+    source_file: "LICENSE"
+  }
+  git_branch: "main"
+  transform: TRANSFORM_NONE
+}

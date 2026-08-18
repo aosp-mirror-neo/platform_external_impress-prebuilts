@@ -1,0 +1,11 @@
+drops {
+  dest_file: "include/impress.h"
+  version: "0.01"
+  version_group: "impress"
+  git_project: "platform/external/impress-prebuilts"
+  local_drop {
+    source_file: "include/impress.h"
+  }
+  git_branch: "main"
+  transform: TRANSFORM_NONE
+}
