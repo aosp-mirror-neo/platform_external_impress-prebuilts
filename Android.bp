@@ -1,0 +1,71 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["external_impress_prebuilts_license"],
+    default_team: "trendy_team_aaos_display_safety_triage",
+}
+
+license {
+    name: "external_impress_prebuilts_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-Apache-2.0",
+    ],
+    license_text: [
+        "LICENSE",
+    ],
+}
+
+// Generates a non-functional placeholder prebuilt to not break builds for unsupported targets.
+genrule {
+    name: "impress_binary_placeholder",
+    cmd: "touch $(out) && chmod a+x $(out)",
+    out: ["impress_binary_placeholder.unused"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libimpress",
+    sdk_version: "current",
+    export_include_dirs: ["include"],
+    product_available: true,
+    host_supported: true,
+
+    srcs: select((os(), arch()), {
+        ("android", "arm64"): ["libimpress_arm64.so"],
+        ("android", "x86_64"): ["libimpress_x86_64.so"],
+        ("linux_glibc", "x86_64"): ["libimpress_linux_x86_64.so"],
+        ("linux_musl", "x86_64"): ["libimpress_linux_x86_64.so"],
+        (default, default): [":impress_binary_placeholder"],
+    }),
+
+    shared_libs: [
+        "liblog",
+    ],
+    check_elf_files: false,
+    arch: {
+        riscv64: {
+            enabled: false,
+        },
+        arm: {
+            enabled: false,
+        },
+        x86: {
+            enabled: false,
+        },
+    },
+    visibility: [
+        "//packages/services/display_safety:__subpackages__",
+    ],
+}
